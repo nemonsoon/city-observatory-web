@@ -6,6 +6,15 @@ import { useTheme } from "next-themes";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { env } from "@/lib/env";
 
+// 組み立てた後の maplibre-gl は、地図のデータを読む worker の場所を自分で見つけられない。
+// 指定しないとページ自身の URL を worker として読み、地図が灰色のままになる
+maplibregl.setWorkerUrl(
+  new URL(
+    "maplibre-gl/dist/maplibre-gl-worker.mjs",
+    import.meta.url,
+  ).toString(),
+);
+
 // DESIGN.md § 8 Map。dataviz はデータを重ねる前提で彩度を落とした地図
 const defaultStyleUrls = {
   light: "https://api.maptiler.com/maps/dataviz/style.json",
